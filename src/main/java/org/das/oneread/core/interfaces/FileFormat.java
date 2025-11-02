@@ -17,16 +17,14 @@ public interface FileFormat<T extends AllowedFileFormats>{
           if(obj.getClass().equals(FileLocation.class)){
               String fileLocation = ((FileLocation) obj).getFileLocation();
               String extension = fileLocation.split("\\.")[1];
-              Format format = getFileExtension(extension);
-              return format;
+            return getFileExtension(extension);
           } else if (obj.getClass().equals(FileInput.class)) {
                File file = ((FileInput) obj).getFile();
                String fileType = getType(file);
-               Format format = getFileExtension(fileType);
-               return format;
+            return getFileExtension(fileType);
           }else if(obj.getClass().equals(FileStreamInput.class)){
               InputStream fileInputStream = ((FileStreamInput) obj).getFileInputStream();
-
+            return getFileExtension(getType(fileInputStream));
           }
           return null;
      }

@@ -14,4 +14,9 @@ public class TestFileImports implements FileFormat {
           fileLocation = new FileLocation("C:\\Users\\HL997UG\\Downloads\\new.yaml");
           System.out.println(getFileFormat(fileLocation));
      }
+
+     @Test
+     public void testFileFormatFromFiles(){
+
+     }
 }
